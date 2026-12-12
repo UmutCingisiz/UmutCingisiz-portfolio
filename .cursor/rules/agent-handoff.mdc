@@ -1,0 +1,8 @@
+---
+description: Her görev başında docs/HANDOFF.md okuma ve ajan devir disiplini
+alwaysApply: true
+---
+
+# Ajan devri
+
+Her göreve başlarken dosya düzenlemeden önce proje kökündeki [AGENTS.md](../../AGENTS.md) içindeki **Ajan devri ve çalışma kuralları** bölümünü uygula: önce güncel Git durumunu kontrol et ve [docs/HANDOFF.md](../../docs/HANDOFF.md) dosyasını oku; iş bitiminde yapılanları ve açık adımları yine `docs/HANDOFF.md` içine işle.

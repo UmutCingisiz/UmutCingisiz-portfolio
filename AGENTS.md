@@ -8,6 +8,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Ajan devri ve çalışma kuralları
+
+1. **Önce devir dosyasını oku:** Her yeni oturumun ve görevin başında, herhangi bir dosyayı düzenlemeden önce mutlaka [docs/HANDOFF.md](docs/HANDOFF.md) dosyasını baştan sona oku.
+2. **Git durumunu doğrula:** Kök dizinde `git status --short --branch` ve `git log -n 5 --oneline` çalıştırarak [docs/HANDOFF.md](docs/HANDOFF.md) içindeki dal, commit ve açık işler bilgisini güncel depo durumuyla karşılaştır.
+3. **Mevcut değişiklikleri koru:** Çalışma ağacında önceden bekleyen değişiklikler varsa sahibini/amacını anlamadan sıfırlama, silme veya üzerine yazma; belirsizlikte kullanıcıya sor.
+4. **Sürüm ve kilit uyumu:** Bu depo Node **24** (`.nvmrc`) ve npm 11 ile çalışır. Bağımlılık değiştirirken `npm ci --dry-run` ve `npm audit --omit=dev` kontrollerini doğrula.
+5. **Devrederken güncelle:** İşin bittiğinde yapılan değişiklikleri, koşulan test/build sonuçlarını ve kalan açık işleri [docs/HANDOFF.md](docs/HANDOFF.md) içine işle; gizli anahtarları (`.env.local` değerleri, token’lar) asla belgeye veya sohbete yazma.
+
 <!-- BEGIN:nextjs-agent-upgrade -->
 
 ## Next.js upgrade reminders
