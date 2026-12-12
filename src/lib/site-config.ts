@@ -1,7 +1,14 @@
 export const siteConfig = {
   name: "Umut Cingisiz",
   role: "Bilgisayar Mühendisi · Full-Stack Developer",
-  location: "Türkiye",
+  /** SEO / işveren aramaları — şehir + ülke */
+  city: "Gaziantep",
+  country: "Türkiye",
+  location: "Gaziantep, Türkiye",
+  degree: "Bilgisayar Mühendisi",
+  university: "Doğu Akdeniz Üniversitesi",
+  universityUrl: "https://www.emu.edu.tr/",
+  workModes: ["Remote", "Hibrit", "Türkiye"] as const,
   availability: "Yeni iş fırsatları için uygun",
   availabilityLabel: "Müsait",
   availabilityDetail: "Yeni iş fırsatları için uygun",
@@ -36,7 +43,7 @@ export const siteConfig = {
       language: "TypeScript",
     },
     dyt_web: {
-      description: "Diyetisyen web sitesi (Next.js)",
+      description: "Dyt. Bilal Ayten klinik web sitesi — Next.js, OpenNext & Cloudflare Workers",
       language: "TypeScript",
     },
     diyetetik: {
@@ -93,7 +100,7 @@ export const siteConfig = {
   linkedin: "https://www.linkedin.com/in/umut-ibrahim-cingisiz-878053309",
   stats: [
     { label: "Okul", value: "Doğu Akdeniz Üniversitesi" },
-    { label: "Konum", value: "Türkiye" },
+    { label: "Konum", value: "Gaziantep · Remote" },
     { label: "Odak", value: "Full-stack" },
   ],
   currentFocus: "Full-stack ürünler: auth, veri ve güvenli formlar.",
@@ -137,7 +144,7 @@ export const siteConfig = {
     },
     {
       group: "Araçlar ve operasyon",
-      items: ["Git", "GitHub Actions", "Vercel", "Resend", "Cloudflare Turnstile"],
+      items: ["Git", "GitHub Actions", "Vercel", "Cloudflare Workers", "Resend", "Cloudflare Turnstile"],
     },
   ],
 } as const;

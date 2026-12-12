@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { JetBrains_Mono, Manrope } from "next/font/google";
 import { HiddenTerminal } from "@/components/hidden-terminal";
 import { NetworkStatus } from "@/components/network-status";
 import { SiteHeader } from "@/components/site-header";
@@ -12,23 +11,8 @@ import { getRequestLocale } from "@/i18n/get-locale";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import { siteGraphJsonLd } from "@/lib/json-ld";
 import { getSiteMetadata } from "@/lib/site-metadata";
+import "./fonts/fonts.css";
 import "./globals.css";
-
-const sans = Manrope({
-  variable: "--font-sans-face",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-  preload: true,
-  adjustFontFallback: true,
-});
-
-const mono = JetBrains_Mono({
-  variable: "--font-mono-face",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-  preload: false,
-  adjustFontFallback: true,
-});
 
 export const metadata = getSiteMetadata();
 
@@ -41,10 +25,7 @@ export default async function RootLayout({
   const dictionary = getDictionary(locale);
 
   return (
-    <html
-      lang={locale}
-      className={`dark ${sans.variable} ${mono.variable} min-h-screen`}
-    >
+    <html lang={locale} className="dark min-h-screen">
       <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
         <LocaleProvider locale={locale} dictionary={dictionary}>
           <JsonLd data={siteGraphJsonLd()} />

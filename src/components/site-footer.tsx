@@ -71,7 +71,7 @@ export async function SiteFooter() {
 
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
           <div className="flex flex-wrap gap-4">
-            <Link href="/#about" className="transition-colors hover:text-foreground">
+            <Link href="/about" className="transition-colors hover:text-foreground">
               {dictionary.footer.about}
             </Link>
             <Link href="/projects" className="transition-colors hover:text-foreground">

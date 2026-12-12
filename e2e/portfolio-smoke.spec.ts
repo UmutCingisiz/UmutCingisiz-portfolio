@@ -16,7 +16,24 @@ test("projects page splits the live window from the workbench", async ({ page })
   await expect(page.getByRole("heading", { name: "Yayında", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Geliştiriliyor", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: /Qid Game/i }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Dyt\. Bilal Ayten/i }).first()).toBeVisible();
   await expect(page.getByRole("link", { name: /Aras Mali/i }).first()).toBeVisible();
+});
+
+test("dyt-web project detail links to live dytbilalayten.com domain", async ({ page }) => {
+  await page.goto("/projects/dyt-web");
+
+  await expect(page.getByRole("heading", { name: /Dyt\. Bilal Ayten/i })).toBeVisible();
+  const liveLink = page.getByRole("link", { name: /Canlı site/i });
+  await expect(liveLink).toBeVisible();
+  await expect(liveLink).toHaveAttribute("href", "https://dytbilalayten.com");
+});
+
+test("about page renders profile and recruiter FAQ", async ({ page }) => {
+  await page.goto("/about");
+
+  await expect(page.getByRole("heading", { name: /Umut Cingisiz/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Sık sorulan sorular/i })).toBeVisible();
 });
 
 test("project detail exposes architectural decision cards", async ({ page }) => {

@@ -37,6 +37,10 @@ type Options = {
  * Modal / lightbox için Tab döngüsü + Escape.
  * Odağı yalnızca container içindeki etkileşimli öğelerde tutar.
  */
+function readRef<T>(ref?: RefObject<T | null>): T | null {
+  return ref?.current ?? null;
+}
+
 export function useFocusTrap(
   containerRef: RefObject<HTMLElement | null>,
   { active, onEscape, restoreFocusRef, initialFocusRef }: Options,
@@ -97,7 +101,7 @@ export function useFocusTrap(
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("keydown", onKeyDown);
-      const restore = restoreFocusRef?.current ?? previouslyFocused;
+      const restore = readRef(restoreFocusRef) ?? previouslyFocused;
       restore?.focus?.();
     };
   }, [active, containerRef, onEscape, restoreFocusRef, initialFocusRef]);

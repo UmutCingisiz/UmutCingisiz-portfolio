@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { homePageDescription, homePageTitle, seoKeywords } from "@/lib/seo-profile";
 import { siteConfig } from "@/lib/site-config";
-import { ogSiteDescription } from "@/lib/og-brand";
 import { canonicalFor, getSiteOrigin } from "@/lib/site-url";
 
 /**
@@ -9,8 +9,8 @@ import { canonicalFor, getSiteOrigin } from "@/lib/site-url";
  */
 export function getSiteMetadata(): Metadata {
   const siteUrl = getSiteOrigin();
-  const title = `${siteConfig.name} | umutcingisiz.com`;
-  const description = ogSiteDescription;
+  const title = homePageTitle;
+  const description = homePageDescription;
 
   const verificationToken = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
@@ -21,16 +21,7 @@ export function getSiteMetadata(): Metadata {
       template: `%s | ${siteConfig.name}`,
     },
     description,
-    keywords: [
-      "Umut Cingisiz",
-      "umutcingisiz",
-      "UmutCingisiz",
-      "umutcingisiz.com",
-      "full-stack developer",
-      "Bilgisayar mühendisi",
-      "Bloomedu",
-      "Türkiye",
-    ],
+    keywords: [...seoKeywords],
     openGraph: {
       type: "website",
       locale: "tr_TR",

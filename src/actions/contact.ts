@@ -18,6 +18,8 @@ import {
 } from "@/lib/contact-schema";
 import { logPortfolioError, logPortfolioEvent } from "@/lib/observability";
 import {
+  getExpectedTurnstileHostnames,
+  TURNSTILE_CONTACT_ACTION,
   TURNSTILE_FORM_FIELD,
   verifyTurnstileToken,
 } from "@/lib/turnstile";
@@ -96,6 +98,10 @@ export async function submitContactForm(
   const captcha = await verifyTurnstileToken(
     formData.get(TURNSTILE_FORM_FIELD),
     remoteip,
+    {
+      expectedAction: TURNSTILE_CONTACT_ACTION,
+      expectedHostnames: getExpectedTurnstileHostnames(),
+    },
   );
   if (!captcha.ok) {
     logPortfolioEvent("contact.turnstile_failed");
@@ -165,13 +171,20 @@ export async function submitContactForm(
 
   try {
     const resend = new Resend(apiKey);
-    await resend.emails.send({
+    const { error: sendError } = await resend.emails.send({
       from,
       to: notifyTo,
       replyTo: parsed.data.email,
       subject,
       text,
     });
+    if (sendError) {
+      logPortfolioError("contact.send_failed", sendError);
+      return {
+        ok: false,
+        error: "Mesaj şimdilik gönderilemedi. Lütfen biraz sonra tekrar dene.",
+      };
+    }
   } catch (error) {
     logPortfolioError("contact.send_failed", error);
     return {

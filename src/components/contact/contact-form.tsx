@@ -19,7 +19,10 @@ import type { ContactFormState } from "@/actions/contact";
 import { submitContactForm } from "@/actions/contact";
 import { ContactSuccessState } from "@/components/contact/contact-success-state";
 import { useI18n } from "@/i18n/locale-provider";
-import { TURNSTILE_FORM_FIELD } from "@/lib/turnstile";
+import {
+  TURNSTILE_CONTACT_ACTION,
+  TURNSTILE_FORM_FIELD,
+} from "@/lib/turnstile";
 
 const SUCCESS_STORAGE_KEY = "portfolio.contact.sent";
 
@@ -56,6 +59,7 @@ function ContactFormFields({ onSuccess }: FieldsProps) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
   const turnstileRef = useRef<TurnstileInstance>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaFailed, setCaptchaFailed] = useState(false);
   const [clientError, setClientError] = useState<string | null>(null);
   const [turnstileReady, setTurnstileReady] = useState(false);
   const [state, formAction, pending] = useActionState<
@@ -68,25 +72,11 @@ function ContactFormFields({ onSuccess }: FieldsProps) {
     if (actionSuccess) onSuccess();
   }, [actionSuccess, onSuccess]);
 
-  useEffect(() => {
-    if (!siteKey) return;
-    const node = document.getElementById("contact");
-    if (!node) {
+  const activateTurnstile = useCallback(() => {
+    if (siteKey && !turnstileReady) {
       setTurnstileReady(true);
-      return;
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setTurnstileReady(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "240px 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [siteKey]);
+  }, [siteKey, turnstileReady]);
 
   const errorState =
     state && "ok" in state && state.ok === false ? state : null;
@@ -95,6 +85,7 @@ function ContactFormFields({ onSuccess }: FieldsProps) {
   const resetCaptcha = useCallback(() => {
     turnstileRef.current?.reset();
     setCaptchaToken(null);
+    setCaptchaFailed(false);
   }, []);
 
   const handleSubmit = useCallback(
@@ -130,7 +121,13 @@ function ContactFormFields({ onSuccess }: FieldsProps) {
       : null);
 
   return (
-    <form onSubmit={handleSubmit} className="mt-6 space-y-5 text-left" noValidate>
+    <form
+      onSubmit={handleSubmit}
+      onFocusCapture={activateTurnstile}
+      onPointerDown={activateTurnstile}
+      className="mt-6 space-y-5 text-left"
+      noValidate
+    >
       <input
         type="text"
         name="_company_website_trap"
@@ -209,20 +206,45 @@ function ContactFormFields({ onSuccess }: FieldsProps) {
       </div>
 
       {siteKey && turnstileReady ? (
-        <Turnstile
-          ref={turnstileRef}
-          siteKey={siteKey}
-          onSuccess={(token) => setCaptchaToken(token)}
-          onExpire={() => setCaptchaToken(null)}
-          onError={() => setCaptchaToken(null)}
-          options={{
-            theme: "dark",
-            language: "tr",
-            // Görünmez; yalnızca Cloudflare gerek görürse etkileşim ister
-            appearance: "interaction-only",
-            size: "flexible",
-          }}
-        />
+        <div className="space-y-2">
+          <Turnstile
+            ref={turnstileRef}
+            siteKey={siteKey}
+            onSuccess={(token) => {
+              setCaptchaToken(token);
+              setCaptchaFailed(false);
+            }}
+            onExpire={() => setCaptchaToken(null)}
+            onError={() => {
+              setCaptchaToken(null);
+              setCaptchaFailed(true);
+            }}
+            options={{
+              action: TURNSTILE_CONTACT_ACTION,
+              theme: "dark",
+              language: "tr",
+              // Görünmez; yalnızca Cloudflare gerek görürse etkileşim ister
+              appearance: "interaction-only",
+              size: "flexible",
+            }}
+          />
+          {captchaFailed ? (
+            <p className="text-xs text-amber-300" role="status">
+              Güvenlik doğrulaması yüklenemedi.{" "}
+              <button
+                type="button"
+                onClick={resetCaptcha}
+                className="underline underline-offset-2 hover:text-foreground"
+              >
+                Tekrar dene
+              </button>
+            </p>
+          ) : !captchaToken ? (
+            <p className="text-xs text-muted-foreground" role="status">
+              Spam doğrulaması hazırlanıyor…
+            </p>
+          ) : null}
+        </div>
       ) : siteKey ? null : process.env.NODE_ENV === "production" ? (
         <p className="text-sm text-amber-700 dark:text-amber-300" role="status">
           Spam koruması bu ortamda yapılandırılmamış. Form gönderimi

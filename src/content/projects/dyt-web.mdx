@@ -1,64 +1,75 @@
 ---
-title: "Dyt. Bilal Ayten: Diyetisyen Sitesi"
-description: "Hizmet kataloğu, süreç ve iletişim için Next.js vitrini."
-date: "2026-09-24"
+title: "Dyt. Bilal Ayten: Klinik Web Uygulaması"
+description: "Anamur’daki diyetisyen kliniği için Cloudflare Workers üzerinde çalışan, bilimsel hesaplama araçları, tarifler ve güvenli randevu akışlı Next.js sitesi."
+date: "2026-12-11"
 tags:
   - Next.js
   - TypeScript
-  - MDX
-  - Firebase
+  - Cloudflare Workers
+  - OpenNext
   - Tailwind CSS
+  - MDX
+  - Resend
+  - Turnstile
 category: full-stack
-problem: "Diyetisyen kliniğinin hizmetleri, süreç anlatımı ve randevu talebi dağınık kanallarda kalıyor; ziyaretçi doğru sayfayı ve iletişim yolunu bulamıyor."
-decision: "Next.js App Router vitrini: MDX hizmet ve blog sayfaları, BMI aracı, WhatsApp ve form ile kayıt. Form mesajı Firebase’e yazılıyor, e-posta ile iletiliyor."
-impact: "Hakkımda, hizmetler, süreç, blog ve iletişim yüzeyleri kodda duruyor. Görsel regresyon testleri yazılı. Canlı yayın henüz yok (WIP)."
-architectureLabel: "İçerik odaklı site"
-architectureSummary: "Next.js App Router, MDX hizmet sayfaları, form kaydı Firebase’e"
-status: in-progress
-featured: false
-proof: "Hizmet, süreç, blog ve iletişim sayfaları hazır"
-role: "Tasarım ve Next.js geliştirme"
+problem: "Anamur’daki diyetisyen kliniğinin uzmanlık alanları, görüşme hazırlığı ve randevu talepleri dağınık kanallarda kalıyor; ziyaretçi güvenilir klinik bilgisine, hesaplama araçlarına ve gizlilik odaklı iletişim yoluna tek yerden ulaşamıyor."
+decision: "Next.js 16 App Router + OpenNext ile Cloudflare Workers üzerinde edge yayın; 14 uzmanlık sayfası, DSÖ/TÜBER referanslı 6 hesaplama aracı + A4 PDF çıktısı, MDX blog, çevrimdışı anamnez not formu ve Resend + Turnstile + Origin/idempotency kontrollü iletişim API’si kuruldu."
+impact: "dytbilalayten.com adresinde yayında. 51 kanonik URL’li site haritası, 150 sürümlü WebP görsel varyantı, tıklamalı gizlilik cepheli konum haritası ve canlı Lighthouse 100 Erişilebilirlik / En İyi Uygulamalar / SEO (Masaüstü Perf 95–100); CI’da 5 tarayıcı Playwright + WCAG A/AA kapısıyla doğrulanıyor."
+architectureLabel: "Edge-rendered Next.js"
+architectureSummary: "Next.js 16 App Router, OpenNext + Cloudflare Workers, Resend + Turnstile, MDX"
+status: live
+demo: "https://dytbilalayten.com"
+featured: true
+spotlight: 3
+proof: "dytbilalayten.com yayında · 6 beslenme aracı · Lighthouse SEO/A11y 100"
+role: "Tasarım, Next.js mimarisi, güvenlik ve Cloudflare Workers yayını"
 context: "Müşteri işi"
 device: web
 flow:
-  - "Next.js"
-  - "MDX içerik"
-  - "İletişim API"
-  - "Firebase"
-repo: "https://github.com/UmutCingisiz/dyt_web"
+  - "Next.js 16"
+  - "OpenNext"
+  - "Cloudflare Workers"
+  - "Resend + Turnstile"
 gallery:
   - src: "/images/projects/dyt-web/01.png"
-    alt: "Diyetisyen Bilal Ayten ana sayfa"
-    caption: "Hero · Hizmet Özeti"
+    alt: "Dyt. Bilal Ayten ana sayfa hero, yüz yüze ve online görüşme seçicisi"
+    caption: "Hero · Yüz Yüze / Online Seçici"
   - src: "/images/projects/dyt-web/02.png"
-    alt: "Hakkımda ve felsefe"
-    caption: "Hakkımda · Yaklaşım"
+    alt: "Anamur’da beslenme danışmanlığı ve 14 uzmanlık alanı sayfası"
+    caption: "Hizmetler · 14 Uzmanlık Alanı"
   - src: "/images/projects/dyt-web/03.png"
-    alt: "Hizmetler ve süreç detayları"
-    caption: "Hizmetler · Süreç"
+    alt: "Günlük kalori ihtiyacı (BMH ve TDEE) hesaplama aracı — DSÖ ve Mifflin-St Jeor"
+    caption: "Araçlar · DSÖ / TDEE · A4 PDF"
   - src: "/images/projects/dyt-web/04.png"
-    alt: "BMI (Beden Kitle İndeksi) hesaplayıcı aracı"
-    caption: "Araçlar · BMI"
+    alt: "Anamur ve Akdeniz tarifleri — kalori ve makro değerleriyle Fit Mutfak"
+    caption: "Fit Mutfak · 7 Akdeniz Tarifi"
   - src: "/images/projects/dyt-web/05.png"
-    alt: "İletişim, randevu formu ve WhatsApp entegrasyonu"
-    caption: "İletişim · Randevu"
+    alt: "Çevrimdışı Ön Hazırlık / Anamnez Not Formu — yazdırılabilir A4 sayfa"
+    caption: "Süreç · Çevrimdışı Anamnez Formu"
+  - src: "/images/projects/dyt-web/06.png"
+    alt: "İletişim ve randevu merkezi — hızlı kanallar ve geri dönüş formu"
+    caption: "İletişim · Hızlı Kanallar · Randevu"
 ---
 
-**Dyt. Bilal Ayten** için kurduğum site bir klinik vitrini: hizmetler, süreç ve iletişim aynı yerde. İçerik MDX; form kaydı uygulama içindeki API üzerinden gidiyor.
+**Dyt. Bilal Ayten** için geliştirdiğim site, yalnızca bir klinik tanıtım vitrini değil; danışanın ilk görüşme öncesinde bilgi alabildiği, bilimsel hesaplama araçlarını kullanabildiği, çevrimdışı ön hazırlık yapabildiği ve güvenli biçimde randevu talebi bırakabildiği tam kapsamlı bir web uygulamasıdır. Canlı adres: [dytbilalayten.com](https://dytbilalayten.com).
 
 ### Ürün yüzeyi
 
-- Ana sayfa, hakkımda, hizmet detayları ve süreç
-- Blog (MDX)
-- İletişim formu, WhatsApp ve BMI hesaplayıcı
-- Gizlilik ve kullanım koşulları
+- **Ana sayfa ve klinik keşfi:** yüz yüze / online görüşme seçicisi, Akdeniz Tabak Planlayıcı, görüşmeye hazırlık soru bulucu, klavye komut paleti ve Dijital Asistan
+- **14 uzmanlık ve hizmet sayfası:** kilo yönetimi, sporcu beslenmesi, diyabet, PKOS, insülin direnci & tiroid, bağırsak/IBS, klinik hastalıklarda tıbbi beslenme, gebelik, emzirme, çocuk/ergen ve kurumsal beslenme + kanonik `/online-diyet`
+- **6 bilimsel hesaplama aracı + A4 PDF:** VKİ (WHO), Günlük Kalori / TDEE (DSÖ ve Mifflin-St Jeor), İdeal Kilo (Devine & Robinson), Günlük Su İhtiyacı (30–35 mL/kg, iklim ve egzersiz uyarlamalı), Makro Besin (TÜBER 2022) ve Bel/Kalça Oranı; her biri dinamik yüklenen istemci tarafı A4 PDF indirme ve yazdırma destekli
+- **Fit Mutfak ve Anamur Sofra Notları:** TÜRKOMP/USDA uyumlu makro hesaplı 7 Akdeniz tarifi ve konu filtreli 12 MDX blog yazısı
+- **Çevrimdışı Ön Hazırlık / Anamnez Formu (`/surec/cep-karti`):** kullanıcının girdiği notlar sunucuya veya depolamaya gönderilmez; tek A4 dikey sayfaya sığacak biçimde yazdırılır ya da boş `.txt` şablon olarak indirilir
+- **İletişim ve gizlilik odaklı harita:** WhatsApp, telefon, yol tarifi, geri dönüş formu ve açılışta sıfır dış istek yapan tıklamalı Google Maps gizlilik cephesi
 
-### Mimari kararlar
+### Mimari ve güvenlik kararları
 
-1. **App Router:** hizmet ve blog sayfalarını içerikten üretmek
-2. **Form kaydı:** mesajı hem e-posta hem Firebase kaydı olarak tutmak
-3. **Vitest + Playwright:** iletişim ve sayfa görünümü için test
+1. **Cloudflare Workers + OpenNext (`@opennextjs/cloudflare`):** 64 rota derlenip `staticAssetsIncrementalCache` ile edge üzerinde sunuluyor; `workers_dev` ve `preview_urls` kapalı, yalnızca özel alan adı aktif.
+2. **Görsel ve ön yükleme optimizasyonu:** Build zamanında 25 WebP dosyası 6 genişlikte 150 sürümlü varlığa dönüştürülüp `immutable` önbellek başlıklarıyla servis ediliyor. Özel `IntentLink` bileşeni ile gereksiz otomatik RSC ön yüklemeleri sıfırlandı; A4 PDF modülü yalnızca tıklandığında yükleniyor.
+3. **Sertleştirilmiş iletişim API’si (`/api/contact`):** İletişim ve geri arama formları **Resend** üzerinden teslim edilir; etkileşimle yüklenen **Cloudflare Turnstile**, görünmez honeypot, `Origin` kontrolü, UUID `Idempotency-Key`, 2 KB gövde sınırı, HMAC-SHA256 alıcı hız sınırı ve Cloudflare WAF korumaları birlikte çalışır.
+4. **KVKK ve davetli geri bildirim mimarisi:** Açılışta sıfır üçüncü taraf çerez/istek; ileride açılmak üzere istemci erişimi tamamen kapalı Firestore kuralları (`firebase-admin`) ve 7 günlük tek kullanımlık davet kodlu `/geri-bildirim` altyapısı hazır, ilk klinik yayınında bayrakla kapalı tutuluyor.
+5. **Ölçülen kalite ve CI kapısı:** Canlı Lighthouse 13.8.0 ölçümlerinde Erişilebilirlik, En İyi Uygulamalar ve SEO **100**; Masaüstü Performans **95–100**. GitHub Actions `Verify` hattında ESLint, TypeScript, 75+ Vitest birim/emülatör testi, 5 tarayıcı profilinde Playwright E2E, `@axe-core/playwright` WCAG A/AA ve 320 px %200 metin ölçeği kontrolleri koşuyor.
 
 ### Durum
 
-Proje **WIP**. Repo şu an özel; herkese açık olunca bağlantı çalışır.
+Proje **[dytbilalayten.com](https://dytbilalayten.com)** adresinde canlı yayında. Müşteri reposu gizli tutulmaktadır.

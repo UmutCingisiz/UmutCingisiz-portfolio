@@ -33,6 +33,7 @@ export type Dictionary = {
     eyebrow: string;
     title: string;
     description: string;
+    moreLink: string;
     cards: {
       eyebrow: string;
       title: string;
@@ -117,7 +118,7 @@ const tr: Dictionary = {
     profileAlt: "profil fotoğrafı",
     stats: [
       { label: "Okul", value: "Doğu Akdeniz Üniversitesi" },
-      { label: "Konum", value: "Türkiye" },
+      { label: "Konum", value: "Gaziantep · Remote" },
       { label: "Odak", value: "Full-stack" },
     ],
   },
@@ -125,7 +126,8 @@ const tr: Dictionary = {
     eyebrow: "about.engineer",
     title: "Nasıl mühendislik yapıyorum",
     description:
-      "Bir özelliği tek başına değil, veri modeli, güvenlik ve yayın adımıyla birlikte ele alırım. Amacım ekranda duran bir demo değil; bakımı yapılabilir, büyüyebilen bir ürün bırakmak.",
+      "Doğu Akdeniz Üniversitesi Bilgisayar Mühendisliği mezunu, Gaziantep merkezli full-stack yazılım mühendisi. Remote ve hibrit iş fırsatları için uygunum. Bir özelliği tek başına değil, veri modeli, güvenlik ve yayın adımıyla birlikte ele alırım; amacım demo değil, bakımı yapılabilir ürün bırakmak.",
+    moreLink: "Detaylı profil ve SSS",
     cards: [
       {
         eyebrow: "01 · Sistem",
@@ -222,7 +224,7 @@ const en: Dictionary = {
     profileAlt: "profile photo",
     stats: [
       { label: "School", value: "Eastern Mediterranean University" },
-      { label: "Location", value: "Türkiye" },
+      { label: "Location", value: "Gaziantep · Remote" },
       { label: "Focus", value: "Full-stack" },
     ],
   },
@@ -230,7 +232,8 @@ const en: Dictionary = {
     eyebrow: "about.engineer",
     title: "How I engineer",
     description:
-      "I treat a feature as more than a UI surface — data model, security, and shipping path included. The goal is not a demo on screen; it is a maintainable product that can grow.",
+      "Eastern Mediterranean University Computer Engineering graduate, Gaziantep-based full-stack software engineer open to remote and hybrid roles. I treat a feature as more than a UI surface — data model, security, and shipping path included.",
+    moreLink: "Full profile & FAQ",
     cards: [
       {
         eyebrow: "01 · Systems",

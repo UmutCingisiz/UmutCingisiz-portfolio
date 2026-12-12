@@ -1,12 +1,29 @@
 import type { NextConfig } from "next";
-import { withSentryConfig } from "@sentry/nextjs";
+import { withSentryConfig } from "@sentry/nextjs/config";
 
 const nextConfig: NextConfig = {
-  /* Projedeki diğer özel ayarlar (örneğin mdx veya deneysel özellikler) varsa burada kalabilir */
+  poweredByHeader: false,
 
   // Dev'de 127.0.0.1 üzerinden gelen isteklerde (ör. Playwright baseURL) HMR/dev
   // kaynaklarının cross-origin diye bloklanmasını önler.
   allowedDevOrigins: ["127.0.0.1", "localhost"],
+
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+    ];
+  },
 
   async redirects() {
     return [

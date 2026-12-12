@@ -10,16 +10,25 @@ export async function getBlogViews(slug: string): Promise<number | null> {
   const redis = getRedis();
   if (!redis) return null;
 
-  const raw = await redis.get<number | string>(blogViewKey(slug));
-  if (raw == null) return 0;
-  return typeof raw === "number" ? raw : Number(raw);
+  try {
+    const raw = await redis.get<number | string>(blogViewKey(slug));
+    if (raw == null) return 0;
+    const n = typeof raw === "number" ? raw : Number(raw);
+    return Number.isFinite(n) ? n : 0;
+  } catch {
+    return null;
+  }
 }
 
-/** Redis yoksa hata üretmez; çağıran uygun kod döndürmeli. */
+/** Redis yoksa veya geçici olarak erişilemezse hata üretmez; çağıran uygun kod döndürmeli. */
 export async function incrementBlogViews(slug: string): Promise<number | null> {
   const redis = getRedis();
   if (!redis) return null;
-  return redis.incr(blogViewKey(slug));
+  try {
+    return await redis.incr(blogViewKey(slug));
+  } catch {
+    return null;
+  }
 }
 
 const RESUME_KEY = "portfolio:resume:downloads";
@@ -27,5 +36,9 @@ const RESUME_KEY = "portfolio:resume:downloads";
 export async function incrementResumeDownloads(): Promise<number | null> {
   const redis = getRedis();
   if (!redis) return null;
-  return redis.incr(RESUME_KEY);
+  try {
+    return await redis.incr(RESUME_KEY);
+  } catch {
+    return null;
+  }
 }

@@ -121,16 +121,6 @@ export function filterPinnedGithubRepos(
   return filtered;
 }
 
-function findInUserRepos(repos: GithubRepoApi[], pinned: string) {
-  const exact = pinned.toLowerCase();
-  const normalized = normalizeRepoKey(pinned);
-  return (
-    repos.find((repo) => repo.name.toLowerCase() === exact) ??
-    repos.find((repo) => normalizeRepoKey(repo.name) === normalized) ??
-    null
-  );
-}
-
 async function fetchPinnedFromSources(pinned: string) {
   const sources = siteConfig.pinnedRepoSources[pinned] ?? [];
   for (const fullName of sources) {

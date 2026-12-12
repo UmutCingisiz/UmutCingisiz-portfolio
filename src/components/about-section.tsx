@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { SectionEyebrow } from "@/components/section-eyebrow";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -21,6 +22,14 @@ export async function AboutSection() {
             </h2>
             <p className="mt-4 text-pretty text-sm leading-7 text-muted-foreground sm:text-base">
               {dictionary.about.description}
+            </p>
+            <p className="mt-4">
+              <Link
+                href="/about"
+                className="text-sm font-medium text-foreground underline underline-offset-4 transition-colors hover:text-signal"
+              >
+                {dictionary.about.moreLink}
+              </Link>
             </p>
           </div>
 

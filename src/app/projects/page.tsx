@@ -3,19 +3,18 @@ import type { Metadata } from "next";
 import { getAllProjectsMeta, sortBySpotlight } from "@/lib/content/projects";
 import { Reveal } from "@/components/reveal";
 import { Exhibit } from "@/components/projects-exhibition";
+import { projectsListDescription } from "@/lib/seo-profile";
 import { pageSocial } from "@/lib/site-metadata";
 import { withSiteFooter } from "@/components/with-site-footer";
 import { isShippedStatus } from "@/lib/project-status";
 import { ProjectsHero } from "@/components/projects-hero";
 
 export const metadata: Metadata = {
-  title: "Projeler",
-  description:
-    "Yayında olan çalışmalar ve süren geliştirmeler.",
+  title: "Projeler | Full-stack portfolyo",
+  description: projectsListDescription,
   ...pageSocial("/projects", {
-    title: "Projeler",
-    description:
-      "Yayında olan çalışmalar ve süren geliştirmeler.",
+    title: "Projeler | Full-stack portfolyo",
+    description: projectsListDescription,
   }),
 };
 
@@ -23,7 +22,6 @@ export default async function ProjectsPage() {
   const projects = await getAllProjectsMeta();
   const live = sortBySpotlight(projects.filter((project) => isShippedStatus(project.status)));
   const building = sortBySpotlight(projects.filter((project) => !isShippedStatus(project.status)));
-  const [lead, ...rest] = building;
 
   return withSiteFooter(
     <div className="relative flex-1 pb-16 sm:pb-24">

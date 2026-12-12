@@ -88,9 +88,10 @@ export function sortBySpotlight(projects: ProjectMeta[]): ProjectMeta[] {
 export async function getFeaturedProjects(limit = 2): Promise<ProjectMeta[]> {
   const all = await getAllProjectsMeta();
   const featured = sortBySpotlight(all.filter((p) => p.featured));
-  const picked =
-    featured.length >= limit ? featured.slice(0, limit) : all.slice(0, limit);
-  return picked;
+  if (featured.length >= limit) return featured.slice(0, limit);
+  const pickedSlugs = new Set(featured.map((p) => p.slug));
+  const filler = all.filter((p) => !pickedSlugs.has(p.slug));
+  return [...featured, ...filler].slice(0, limit);
 }
 
 export async function filterProjectsByCategory(

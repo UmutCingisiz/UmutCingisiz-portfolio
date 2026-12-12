@@ -12,14 +12,18 @@ export async function assertRedisRateLimit(
   const redis = getRedis();
   if (!redis) return null;
 
-  const count = await redis.incr(key);
-  if (count === 1) {
-    await redis.expire(key, windowSeconds);
-  }
+  try {
+    const count = await redis.incr(key);
+    if (count === 1) {
+      await redis.expire(key, windowSeconds);
+    }
 
-  if (count > limit) {
-    return { ok: false, retryAfterSeconds: windowSeconds };
-  }
+    if (count > limit) {
+      return { ok: false, retryAfterSeconds: windowSeconds };
+    }
 
-  return { ok: true, remaining: Math.max(0, limit - count) };
+    return { ok: true, remaining: Math.max(0, limit - count) };
+  } catch {
+    return null;
+  }
 }

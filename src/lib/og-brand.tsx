@@ -110,4 +110,4 @@ export function OgFooter({ left, right }: { left: ReactNode; right?: ReactNode }
  * Kısa, kurumsal, tek cümlelik kimlik — okul/ödül iddiası yok.
  */
 export const ogSiteDescription =
-  "Full-stack yazılım geliştiricisi Umut Cingisiz'in resmi portfolyosu. Modern web teknolojileriyle geliştirilmiş kurumsal projeler ve yazılım çözümleri.";
+  "Doğu Akdeniz Üniversitesi mezunu Bilgisayar Mühendisi ve full-stack yazılım mühendisi. Gaziantep, Türkiye — remote portfolyo ve Next.js projeleri.";

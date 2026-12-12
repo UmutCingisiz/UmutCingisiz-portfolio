@@ -1,29 +1,37 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
+function subscribeOnlineStatus(callback: () => void) {
+  window.addEventListener("online", callback);
+  window.addEventListener("offline", callback);
+  return () => {
+    window.removeEventListener("online", callback);
+    window.removeEventListener("offline", callback);
+  };
+}
+
+function getOnlineSnapshot() {
+  return navigator.onLine;
+}
+
+function getServerOnlineSnapshot() {
+  return true;
+}
+
 /**
- * Bağlantı koptuğunda siberpunk/mühendislik tonunda küçük bir status toast.
+ * Bağlantı koptuğunda küçük bir durum bildirimi gösterir.
  * navigator.onLine + online/offline event'leri ile çalışır; reduced-motion'da
  * animasyon sadeleşir.
  */
 export function NetworkStatus() {
-  const [online, setOnline] = useState(true);
+  const online = useSyncExternalStore(
+    subscribeOnlineStatus,
+    getOnlineSnapshot,
+    getServerOnlineSnapshot,
+  );
   const prefersReducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    function sync() {
-      setOnline(navigator.onLine);
-    }
-    sync();
-    window.addEventListener("online", sync);
-    window.addEventListener("offline", sync);
-    return () => {
-      window.removeEventListener("online", sync);
-      window.removeEventListener("offline", sync);
-    };
-  }, []);
 
   return (
     <AnimatePresence>
@@ -46,7 +54,7 @@ export function NetworkStatus() {
               network.status
             </p>
             <p className="mt-0.5 text-sm text-foreground">
-              Socket connection lost. Retrying…
+              İnternet bağlantısı kesildi. Yeniden bağlanılıyor…
             </p>
           </div>
         </motion.div>

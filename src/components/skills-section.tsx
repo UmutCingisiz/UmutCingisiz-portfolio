@@ -15,6 +15,13 @@ type SkillRow = {
  */
 const strong: readonly SkillRow[] = [
   {
+    domain: "Edge & Performans Odaklı Klinik Web",
+    detail:
+      "Cloudflare Workers (OpenNext), bilimsel hesaplama araçları, KVKK/gizlilik odaklı harita ve Resend + Turnstile iletişim API’si",
+    proof: "Dyt. Bilal Ayten",
+    href: "/projects/dyt-web",
+  },
+  {
     domain: "Kurumsal Web ve Yönetim Paneli",
     detail:
       "Kolay içerik yönetimi, arama motoru uyumu ve hızlı randevu/iletişim altyapısı",
@@ -180,8 +187,8 @@ export function SkillsSection() {
               Araç seti
             </h3>
             <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">
-              Bloomedu, Qid Game, Aras Mali, Zeki Dekorasyon ve bu sitede kullandığım
-              araçlar.
+              Dyt. Bilal Ayten, Qid Game, Bloomedu, Aras Mali, Zeki Dekorasyon ve bu sitede
+              kullandığım araçlar.
             </p>
           </div>
 
