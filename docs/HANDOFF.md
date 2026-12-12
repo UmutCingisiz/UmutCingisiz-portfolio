@@ -26,6 +26,7 @@
 - Eski ve güvenlik açığı taşıyan `overrides.next.postcss: 8.5.10` kilidi kaldırıldı; üretim bağımlılıkları 19 açıktan (4 kritik, 9 yüksek) **0 açığa** indirildi.
 - `next.config.ts` içine `poweredByHeader: false` ve temel HTTP güvenlik başlıkları (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`) eklendi.
 - `.github/workflows/ci.yml` Node 24 (`.nvmrc`) + `check:assets` & `check:content` adımlarıyla güncellendi (Node 22 / npm 10.9.9 üzerinde `vite@8.4.2` opsiyonel `esbuild` peer uyuşmazlığından patlayan `npm ci` hatası çözüldü).
+- `package.json` içindeki `typecheck` betiği `"next typegen && tsc --noEmit"` olarak güncellendi (temiz CI klonunda `next-env.d.ts` henüz oluşmadığı için `public/profile.jpg` statik import’unda oluşan `TS2307` hatası giderildi).
 
 ### Hata Düzeltmeleri ve Sertleştirme
 - **Resend sessiz hata kontrolü (`src/actions/contact.ts`):** `resend.emails.send(...)` hata döndürdüğünde exception atmak yerine `{ error }` döndürüyor; artık `sendError` kontrol ediliyor ve gerçek teslimat hataları kullanıcıya dürüstçe bildiriliyor.
