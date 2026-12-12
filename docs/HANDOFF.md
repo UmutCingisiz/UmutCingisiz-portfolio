@@ -2,7 +2,7 @@
 
 **Son güncelleme:** 12 Aralık 2026  
 **Aktif dal:** `master`  
-**Önceki kod commit’i:** `bb70124` (CI Node 24 + bu devir dosyası takip commit’i ile birlikte)  
+**Doğrulanan son kod commit’i:** `c4dbbfa` (GitHub Actions [Run #48946380414](https://github.com/UmutCingisiz/UmutCingisiz-portfolio/actions/runs/48946380414) yeşil · Vercel Production Ready)  
 **Canlı adres:** https://umutcingisiz.com  
 **Depo:** https://github.com/UmutCingisiz/UmutCingisiz-portfolio  
 **Barındırma / Servisler:** Vercel · Neon PostgreSQL (Drizzle ORM) · GitHub OAuth (Auth.js v5) · Resend · Cloudflare Turnstile · Sentry · Upstash Redis (opsiyonel) · DNS: Hostinger (`atlas.dns-parking.com` / `hyperion.dns-parking.com`)
@@ -78,21 +78,18 @@
 
 ---
 
-## 5. Açık İşler (Sıralı Takip Listesi)
+## 5. Tamamlanan Operasyonlar ve Açık İşler
 
-Kullanıcıyla adım adım ilerlenecek dış servis ve operasyon adımları:
-
-1. **[ ] Adım 1 — GitHub Actions & Vercel Deploy doğrulaması:** Node 24 CI düzeltmesi push edildikten sonra GitHub Actions `CI / quality` işinin yeşil geçtiğini ve Vercel’de son `master` commit’inin Node 24 ile Production’a çıktığını kontrol et.
-2. **[ ] Adım 2 — Google Search Console DNS TXT doğrulaması (Hostinger):**
-   - Search Console’daki **KOPYALA** butonuyla tam `google-site-verification=...` değerini al.
-   - Hostinger hPanel → `umutcingisiz.com` → DNS Records → `Type: TXT`, `Name: @`, `Value: <tam değer>` kaydını ekle.
-   - DNS yayılımını doğrula ve Search Console’da **DOĞRULA**’ya bas.
-3. **[ ] Adım 3 — Google Search Console Sitemap & Dizin İsteği:**
-   - Doğrulama sonrası `https://umutcingisiz.com/sitemap.xml` haritasını gönder.
-   - `/`, `/about`, `/projects`, `/projects/dyt-web` URL’leri için dizine ekleme isteği kontrol et.
-4. **[ ] Adım 4 — Vercel Turnstile Env Kontrolü & Canlı İletişim Testi:**
-   - Vercel → Settings → Environment Variables (Production): `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (`0x4AAAAAAD-lcEnXCzFdtRYT`) ve `TURNSTILE_SECRET_KEY` eşleşmesini doğrula.
-   - Canlı `https://umutcingisiz.com/#contact` üzerinden 1 gerçek test mesajı gönder; e-postanın Resend üzerinden ulaştığını ve Cloudflare Turnstile panelindeki *"Siteverify isn't being called"* uyarısının kalktığını kontrol et.
+1. **[x] Adım 1 — GitHub Actions & Vercel Deploy doğrulaması (12 Aralık 2026):**
+   - GitHub Actions `CI / quality` ([Run #48946380414](https://github.com/UmutCingisiz/UmutCingisiz-portfolio/actions/runs/48946380414), `c4dbbfa`) Node 24 üzerinde tamamen yeşil geçti.
+   - Vercel Production Ready; `/`, `/about`, `/projects`, `/projects/dyt-web` (`https://dytbilalayten.com` bağlantısı dahil), `/sitemap.xml` (13 kanonik URL) ve `/robots.txt` canlıda **200 OK**, yeni HTTP güvenlik başlıkları aktif.
+2. **[x] Adım 2 — Google Search Console DNS TXT doğrulaması (12 Aralık 2026):**
+   - Hostinger DNS’te `umutcingisiz.com` kök (`@`) için `google-site-verification` TXT kaydı eklendi; Hostinger (`atlas.dns-parking.com`), `8.8.8.8` ve `1.1.1.1` yayılımı doğrulandı ve Search Console Domain mülkü onaylandı.
+3. **[x] Adım 3 — Google Search Console Sitemap & Dizin İsteği (12 Aralık 2026):**
+   - Domain mülküne tam URL ile `https://umutcingisiz.com/sitemap.xml` gönderildi.
+4. **[x] Adım 4 — Vercel Turnstile Env Kontrolü & Canlı İletişim Testi (12 Aralık 2026):**
+   - Canlı bundle’da `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (`0x4AAAAAAD-lcEnXCzFdtRYT`) ve Vercel Production’da `TURNSTILE_SECRET_KEY` doğrulandı.
+   - `https://umutcingisiz.com/#contact` üzerinden gerçek test mesajı gönderildi; Turnstile `siteverify` (`action: "contact"` + `hostname`) ve Resend e-posta teslimi canlıda başarıyla çalıştı.
 5. **[ ] Adım 5 — Opsiyonel Bakım (İhtiyaç Halinde):**
    - `/admin/projects` üzerinden DB override kullanılacaksa `npm run db:push` ile `project_override` tablosunu Neon’a uygula.
    - Blog görüntüleme sayacı / CV indirme sayacı için yerel `.env.local`’de Upstash Redis değişkenleri eksik (Vercel’de zaten tanımlıysa sorun yok, yerelde test edilmek istenirse eklenebilir).
